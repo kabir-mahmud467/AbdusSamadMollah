@@ -30,10 +30,19 @@ export const navItems = [
 ] as const;
 
 export const images = {
+  portrait: "/images/candidate-portrait.webp",
   logo: "/images/candidate-logo.webp",
   avatar: "/images/candidate-avatar.webp",
   poster: "/images/campaign-poster.webp",
   community: "/images/campaign-community.webp",
+} as const;
+
+/** হোম পেজের প্রধান ছবি — বর্গাকার প্রতিকৃতি, তাই মোবাইল ও ডেস্কটপে পুরোটা দেখা যায় */
+export const heroPortrait = {
+  src: images.portrait,
+  width: 1254,
+  height: 1254,
+  alt: "অ্যাডভোকেট আব্দুস সামাদ মোল্লা — কায়েতপাড়া ইউনিয়ন পরিষদের চেয়ারম্যান পদপ্রার্থী",
 } as const;
 
 /* ------------------------------------------------------------------ */
