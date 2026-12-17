@@ -6,6 +6,8 @@ type SectionHeadingProps = {
   description?: ReactNode;
   align?: "left" | "center";
   light?: boolean;
+  /** পেজের প্রথম শিরোনাম হলে h1, না হলে h2 */
+  as?: "h1" | "h2";
   className?: string;
 };
 
@@ -15,9 +17,11 @@ export default function SectionHeading({
   description,
   align = "left",
   light = false,
+  as = "h2",
   className = "",
 }: SectionHeadingProps) {
   const centered = align === "center";
+  const Heading = as;
 
   return (
     <div className={`${centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} ${className}`}>
@@ -33,13 +37,13 @@ export default function SectionHeading({
         ) : null}
       </p>
 
-      <h2
+      <Heading
         className={`mt-4 text-balance font-display text-[2rem] font-bold leading-[1.25] tracking-[-0.01em] sm:text-[2.5rem] lg:text-[2.85rem] ${
           light ? "text-cream" : "text-ink"
         }`}
       >
         {title}
-      </h2>
+      </Heading>
 
       {description ? (
         <p

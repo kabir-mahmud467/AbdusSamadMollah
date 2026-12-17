@@ -21,6 +21,7 @@ export default function CommitmentsSection() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
+            as="h1"
             align="center"
             eyebrow="আমার অঙ্গীকার"
             title={

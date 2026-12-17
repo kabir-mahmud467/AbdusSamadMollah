@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { campaign, navItems } from "@/data/election";
 import { Icon } from "@/components/Icon";
@@ -7,28 +9,17 @@ import Logo from "@/components/Logo";
 import { toBn } from "@/lib/format";
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
 
   const closeMenu = useCallback(() => setOpen(false), []);
+  const currentPath = (pathname ?? "/").replace(/\/+$/, "") || "/";
+  const isActive = (href: string) => currentPath === href;
 
-  // স্ক্রলে হেডারের ছায়া ও বর্তমানে দেখা হচ্ছে এমন সেকশন শনাক্ত করা
+  // স্ক্রলে হেডারের ছায়া
   useEffect(() => {
-    const sectionIds = navItems.map((item) => item.href.slice(1));
-
-    const onScroll = () => {
-      setScrolled(window.scrollY > 10);
-
-      let current = "";
-      for (const id of sectionIds) {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= 170) {
-          current = id;
-        }
-      }
-      setActive(current);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 10);
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -85,27 +76,26 @@ export default function SiteHeader() {
         }`}
       >
         <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
-          <a
-            href="#top"
-            aria-label={`${campaign.candidateName} — শুরুতে ফিরে যান`}
+          <Link
+            href="/"
+            aria-label={`${campaign.candidateName} — শুরু পৃষ্ঠা`}
             className="min-w-0 shrink rounded-2xl"
             onClick={closeMenu}
           >
             <Logo />
-          </a>
+          </Link>
 
           <nav aria-label="প্রধান মেনু" className="hidden shrink-0 items-center gap-1 xl:flex">
             {navItems.map((item) => {
-              const id = item.href.slice(1);
-              const isActive = active === id;
+              const active = isActive(item.href);
 
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={active ? "page" : undefined}
                   className={`relative rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors ${
-                    isActive
+                    active
                       ? "bg-forest/[0.07] text-forest"
                       : "text-ink/70 hover:bg-forest/[0.05] hover:text-forest"
                   }`}
@@ -114,23 +104,15 @@ export default function SiteHeader() {
                   <span
                     aria-hidden="true"
                     className={`absolute inset-x-4 -bottom-[19px] h-[2.5px] rounded-full bg-marigold transition-opacity duration-200 ${
-                      isActive ? "opacity-100" : "opacity-0"
+                      active ? "opacity-100" : "opacity-0"
                     }`}
                   />
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <a
-              href="#join"
-              className="hidden items-center gap-2 rounded-full bg-marigold px-5 py-2.5 text-[15px] font-semibold text-forest shadow-[0_10px_24px_-14px_rgba(240,169,59,0.9)] transition hover:-translate-y-0.5 hover:bg-marigold-soft xl:inline-flex"
-            >
-              <Icon name="heart" className="h-4 w-4" />
-              পাশে থাকুন
-            </a>
-
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
@@ -161,17 +143,16 @@ export default function SiteHeader() {
           >
             <nav aria-label="মোবাইল মেনু" className="mx-auto flex max-w-7xl flex-col">
               {navItems.map((item, index) => {
-                const id = item.href.slice(1);
-                const isActive = active === id;
+                const active = isActive(item.href);
 
                 return (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     onClick={closeMenu}
-                    aria-current={isActive ? "location" : undefined}
+                    aria-current={active ? "page" : undefined}
                     className={`flex items-center justify-between border-b border-line/70 py-3.5 font-display text-lg font-semibold transition-colors ${
-                      isActive ? "text-forest" : "text-ink/80 hover:text-forest"
+                      active ? "text-forest" : "text-ink/80 hover:text-forest"
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -181,24 +162,26 @@ export default function SiteHeader() {
                       {item.label}
                     </span>
                     <Icon name="arrowUpRight" className="h-4 w-4 text-muted" />
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
 
-            <div className="mx-auto mt-6 max-w-7xl">
-              <a
-                href="#join"
-                onClick={closeMenu}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 font-semibold text-cream transition hover:bg-forest-700"
-              >
-                <Icon name="heart" className="h-4 w-4 text-marigold" />
-                এই যাত্রায় পাশে থাকুন
-              </a>
-              <p className="mt-4 text-center text-xs leading-relaxed text-muted">
-                {campaign.partySupport} • {campaign.union}, {campaign.upazila}
-              </p>
-            </div>
+            {currentPath !== "/join" ? (
+              <div className="mx-auto mt-6 max-w-7xl">
+                <Link
+                  href="/join"
+                  onClick={closeMenu}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 font-semibold text-cream transition hover:bg-forest-700"
+                >
+                  <Icon name="heart" className="h-4 w-4 text-marigold" />
+                  এই যাত্রায় পাশে থাকুন
+                </Link>
+                <p className="mt-4 text-center text-xs leading-relaxed text-muted">
+                  {campaign.partySupport} • {campaign.union}, {campaign.upazila}
+                </p>
+              </div>
+            ) : null}
           </div>
         </>
       ) : null}

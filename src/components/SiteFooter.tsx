@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import Logo from "@/components/Logo";
 import { campaign, navItems } from "@/data/election";
@@ -35,10 +36,10 @@ export default function SiteFooter() {
             <ul className="mt-4 space-y-3 text-[15px] text-cream/65">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="inline-flex items-center gap-2.5 transition-colors hover:text-marigold">
+                  <Link href={item.href} className="inline-flex items-center gap-2.5 transition-colors hover:text-marigold">
                     <span aria-hidden="true" className="h-1 w-1 rounded-full bg-marigold/70" />
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

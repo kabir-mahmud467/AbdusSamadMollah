@@ -12,7 +12,7 @@ const actions: { title: string; description: string; icon: IconName }[] = [
     icon: "share",
   },
   {
-    title: "ভোটের দিন همراه থাকুন",
+    title: "ভোটের দিন সাথে থাকুন",
     description:
       "নিজের ওয়ার্ডের ভোটকেন্দ্রে নির্ধারিত সময়ে ভোট দিন। প্রবীণ ও অসচ্ছল ভোটারদের কেন্দ্রে যেতে সাহায্য করুন।",
     icon: "checkCircle",
@@ -37,6 +37,7 @@ export default function JoinSection() {
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
+            as="h1"
             light
             align="center"
             eyebrow="পাশে থাকুন"

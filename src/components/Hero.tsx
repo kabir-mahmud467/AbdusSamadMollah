@@ -1,10 +1,11 @@
+import Link from "next/link";
 import HeroArt from "@/components/HeroArt";
 import { Icon } from "@/components/Icon";
 import { campaign } from "@/data/election";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-cream">
+    <section id="hero" className="relative overflow-hidden bg-cream">
       {/* পটভূমির হালকা সাজসজ্জা */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-24 top-20 h-80 w-80 rounded-full bg-marigold/10 blur-3xl" />
@@ -22,11 +23,11 @@ export default function Hero() {
           </p>
 
           <h1 className="mt-6 font-display text-[2.35rem] font-bold leading-[1.22] tracking-[-0.01em] text-ink min-[400px]:text-[2.65rem] sm:text-[3.25rem] lg:text-[3.2rem] xl:text-[3.85rem]">
-            <span className="sr-only">{campaign.candidateName} — </span>
+            <span className="sr-only">{campaign.candidateName} — </span>{" "}
             আমি কায়েতপাড়ার
-            <br />
+            <br />{" "}
             শাসক নয়,
-            <br />
+            <br />{" "}
             <span className="relative inline-block text-forest">
               সেবক হতে চাই
               <span className="text-marigold">।</span>
@@ -54,8 +55,8 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#commitments"
+            <Link
+              href="/commitments"
               className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-forest px-7 py-4 text-base font-semibold text-cream shadow-[0_20px_38px_-20px_rgba(18,61,47,0.95)] transition duration-300 hover:-translate-y-0.5 hover:bg-forest-700"
             >
               <Icon name="list" className="h-5 w-5 text-marigold" />
@@ -64,13 +65,13 @@ export default function Hero() {
                 name="arrowRight"
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
               />
-            </a>
-            <a
-              href="#about"
+            </Link>
+            <Link
+              href="/about"
               className="inline-flex items-center justify-center gap-2.5 rounded-full border border-forest/20 bg-transparent px-7 py-4 text-base font-semibold text-forest transition duration-300 hover:-translate-y-0.5 hover:border-forest/40 hover:bg-paper"
             >
               পরিচিতি জানুন
-            </a>
+            </Link>
           </div>
 
           <div className="mt-9 flex items-center gap-3.5">

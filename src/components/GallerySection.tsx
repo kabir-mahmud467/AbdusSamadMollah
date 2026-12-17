@@ -7,7 +7,7 @@ import { toBn } from "@/lib/format";
 export default function GallerySection() {
   return (
     <section
-      id="gallery"
+      id="programs"
       className="relative overflow-hidden border-y border-line/80 bg-sand py-20 sm:py-24 lg:py-28"
     >
       <div
@@ -18,6 +18,7 @@ export default function GallerySection() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
+            as="h1"
             eyebrow="কর্মসূচি"
             title={
               <>

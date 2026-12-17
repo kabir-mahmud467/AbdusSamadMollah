@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -51,6 +52,7 @@ export default function AboutSection() {
           {/* পরিচিতি */}
           <Reveal delay={120}>
             <SectionHeading
+              as="h1"
               eyebrow="পরিচিতি"
               title={
                 <>
@@ -77,13 +79,13 @@ export default function AboutSection() {
             </dl>
 
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a
-                href="#commitments"
+              <Link
+                href="/commitments"
                 className="group inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-[15px] font-semibold text-cream transition duration-300 hover:-translate-y-0.5 hover:bg-forest-700"
               >
                 অঙ্গীকারগুলো দেখুন
                 <Icon name="arrowRight" className="h-4 w-4 text-marigold transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
               <span className="inline-flex items-center gap-2 text-sm font-medium text-muted">
                 <Icon name="checkCircle" className="h-4 w-4 shrink-0 text-leaf" />
                 {campaign.partySupport}

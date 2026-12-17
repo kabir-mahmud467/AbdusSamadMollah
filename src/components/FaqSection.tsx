@@ -18,6 +18,7 @@ export default function FaqSection() {
           {/* বাঁ পাশ */}
           <Reveal>
             <SectionHeading
+              as="h1"
               eyebrow="প্রশ্নোত্তর"
               title={
                 <>
