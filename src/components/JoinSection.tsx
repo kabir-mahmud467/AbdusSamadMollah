@@ -77,6 +77,13 @@ export default function JoinSection() {
             <p className="mt-2 max-w-md text-center text-[13px] leading-relaxed text-cream/50">
               বাটনে ক্লিক করলে ফোন বা কম্পিউটারের শেয়ার মেনু খুলবে; সাপোর্ট না থাকলে পেজের লিংক কপি হয়ে যাবে।
             </p>
+            <a
+              href="#photo-frame"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-cream/25 px-5 py-2.5 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:border-marigold/50 hover:text-marigold"
+            >
+              <Icon name="image" className="h-4 w-4 text-marigold" />
+              প্রোফাইল ছবিতে ফ্রেম দিন
+            </a>
           </div>
         </Reveal>
       </div>

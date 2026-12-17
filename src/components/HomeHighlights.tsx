@@ -7,11 +7,12 @@ import { campaign, navItems, programItems } from "@/data/election";
 import { toBn } from "@/lib/format";
 
 const routeIcons: Record<string, IconName> = {
+  "/": "home",
   "/about": "users",
   "/commitments": "list",
   "/programs": "calendar",
   "/join": "heart",
-  "/faq": "info",
+  "/contact": "phone",
 };
 
 const featuredPrograms = programItems.slice(0, 3);
@@ -39,12 +40,14 @@ export default function HomeHighlights() {
                   যা যা <span className="text-leaf">জানতে চান</span>
                 </>
               }
-              description="প্রার্থীর পরিচয়, অঙ্গীকার, কর্মসূচি ও ভোটসংক্রান্ত প্রশ্নোত্তর—প্রতিটি বিষয় আলাদা পেজে সাজানো।"
+              description="প্রার্থীর পরিচয়, অঙ্গীকার, কর্মসূচি, পাশে থাকার উপায় ও যোগাযোগ—প্রতিটি বিষয় আলাদা পেজে সাজানো।"
             />
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {navItems.map((item, index) => (
+            {navItems
+              .filter((item) => item.href !== "/")
+              .map((item, index) => (
               <Reveal key={item.href} delay={index * 70} className="h-full">
                 <Link
                   href={item.href}
@@ -169,13 +172,22 @@ export default function HomeHighlights() {
             </p>
           </div>
 
-          <Link
-            href="/join"
-            className="inline-flex items-center gap-2.5 rounded-full bg-marigold px-7 py-3.5 text-base font-semibold text-forest shadow-[0_20px_38px_-20px_rgba(0,0,0,0.65)] transition duration-300 hover:-translate-y-0.5 hover:bg-marigold-soft"
-          >
-            <Icon name="heart" className="h-5 w-5" />
-            কীভাবে পাশে থাকবেন
-          </Link>
+          <div className="flex flex-col items-center gap-3 sm:flex-row">
+            <Link
+              href="/join"
+              className="inline-flex items-center gap-2.5 rounded-full bg-marigold px-7 py-3.5 text-base font-semibold text-forest shadow-[0_20px_38px_-20px_rgba(0,0,0,0.65)] transition duration-300 hover:-translate-y-0.5 hover:bg-marigold-soft"
+            >
+              <Icon name="heart" className="h-5 w-5" />
+              কীভাবে পাশে থাকবেন
+            </Link>
+            <Link
+              href="/join/#photo-frame"
+              className="inline-flex items-center gap-2.5 rounded-full border border-cream/25 px-7 py-3.5 text-base font-semibold text-cream transition duration-300 hover:-translate-y-0.5 hover:border-marigold/50 hover:text-marigold"
+            >
+              <Icon name="image" className="h-5 w-5 text-marigold" />
+              প্রোফাইল ছবিতে ফ্রেম দিন
+            </Link>
+          </div>
         </div>
       </section>
     </>

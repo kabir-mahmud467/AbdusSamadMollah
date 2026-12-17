@@ -1,5 +1,5 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
-import { campaign, faqs, heroPortrait } from "@/data/election";
+import { campaign, contact, heroPortrait } from "@/data/election";
 
 const personId = `${SITE_URL}/#person`;
 const websiteId = `${SITE_URL}/#website`;
@@ -54,6 +54,9 @@ const personNode = {
     "জনসেবা",
     "উন্নয়ন",
   ],
+  sameAs: [contact.facebook],
+  email: contact.email,
+  telephone: contact.phoneSchema,
 } as const;
 
 /** হোম পেজের কাঠামোগত তথ্য: ওয়েবসাইট, প্রোফাইল পেজ ও প্রার্থীর পরিচিতি */
@@ -95,37 +98,35 @@ export default function StructuredData() {
   return <JsonLd data={jsonLd} />;
 }
 
-/** প্রশ্নোত্তর পেজের কাঠামোগত তথ্য: পেজের দৃশ্যমান প্রশ্নগুলোর সঙ্গে মিল রেখে */
-export function FaqStructuredData() {
-  const faqPageId = `${SITE_URL}/faq/#webpage`;
+const contactPointId = `${SITE_URL}/contact/#contactpoint`;
+
+/** যোগাযোগ পেজের কাঠামোগত তথ্য: ফোন, ইমেইল ও ফেসবুক পেজ */
+export function ContactStructuredData() {
+  const contactPageId = `${SITE_URL}/contact/#webpage`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/faq/#faq`,
-        url: `${SITE_URL}/faq/`,
-        name: `প্রশ্নোত্তর | ${SITE_NAME}`,
+        "@type": "ContactPage",
+        "@id": contactPageId,
+        url: `${SITE_URL}/contact/`,
+        name: `যোগাযোগ | ${SITE_NAME}`,
         inLanguage: "bn-BD",
         isPartOf: { "@id": websiteId },
         about: { "@id": personId },
-        mainEntity: faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
+        mainEntity: { "@id": contactPointId },
       },
       {
-        "@type": "WebPage",
-        "@id": faqPageId,
-        url: `${SITE_URL}/faq/`,
-        name: `প্রশ্নোত্তর | ${SITE_NAME}`,
-        inLanguage: "bn-BD",
-        isPartOf: { "@id": websiteId },
-        about: { "@id": personId },
+        "@type": "ContactPoint",
+        "@id": contactPointId,
+        telephone: contact.phoneSchema,
+        email: contact.email,
+        contactType: "campaign",
+        areaServed: {
+          "@type": "AdministrativeArea",
+          name: "কায়েতপাড়া ইউনিয়ন",
+        },
+        availableLanguage: ["bn", "en"],
       },
       {
         "@type": "WebSite",

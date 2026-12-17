@@ -9,7 +9,7 @@ const routes: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/commitments/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/programs/", priority: 0.8, changeFrequency: "weekly" },
   { path: "/join/", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/faq/", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/contact/", priority: 0.7, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

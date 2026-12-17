@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "কায়েতপাড়া কর্মসূচি",
     "কায়েতপাড়া চক্ষু শিবির",
     "ফ্রি চক্ষু শিবির",
+    "অ্যাডভোকেট আব্দুস সামাদ মোল্লা যোগাযোগ",
     "অ্যাডভোকেট আব্দুস সামাদ মোল্লা",
     "আব্দুস সামাদ মোল্লা",
     "Abdus Samad Mollah",
@@ -68,6 +69,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
       "max-video-preview": -1,
     },
+  },
+  verification: {
+    google: "h03ofif2n_sxAUnHGT00eKV9PTOyTMKySmJ0lf4MhFc",
   },
   appleWebApp: {
     capable: true,
