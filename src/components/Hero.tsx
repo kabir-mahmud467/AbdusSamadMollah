@@ -22,6 +22,7 @@ export default function Hero() {
           </p>
 
           <h1 className="mt-6 font-display text-[2.35rem] font-bold leading-[1.22] tracking-[-0.01em] text-ink min-[400px]:text-[2.65rem] sm:text-[3.25rem] lg:text-[3.2rem] xl:text-[3.85rem]">
+            <span className="sr-only">{campaign.candidateName} — </span>
             আমি কায়েতপাড়ার
             <br />
             শাসক নয়,

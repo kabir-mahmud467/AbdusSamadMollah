@@ -1,0 +1,24 @@
+/**
+ * সাইটের মূল ঠিকানা। Vercel-এ ডিপ্লয় করার পর যদি ডোমেইন আলাদা হয়,
+ * তাহলে Vercel Project Settings → Environment Variables-এ
+ * NEXT_PUBLIC_SITE_URL=https://your-domain.com যোগ করুন।
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdussamadmollah.vercel.app"
+).replace(/\/+$/, "");
+
+export const SITE_NAME = "অ্যাডভোকেট আব্দুস সামাদ মোল্লা";
+
+export const SITE_TITLE =
+  "অ্যাডভোকেট আব্দুস সামাদ মোল্লা | চেয়ারম্যান পদপ্রার্থী, কায়েতপাড়া ইউনিয়ন";
+
+export const SITE_DESCRIPTION =
+  "কায়েতপাড়া ইউনিয়নের চেয়ারম্যান পদপ্রার্থী অ্যাডভোকেট আব্দুস সামাদ মোল্লার পরিচিতি ও ৬ দফা অঙ্গীকার। বাংলাদেশ জামায়াতে ইসলামী সমর্থিত।";
+
+export const OG_IMAGE = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "অ্যাডভোকেট আব্দুস সামাদ মোল্লা — কায়েতপাড়া ইউনিয়ন পরিষদের চেয়ারম্যান পদপ্রার্থী",
+} as const;
