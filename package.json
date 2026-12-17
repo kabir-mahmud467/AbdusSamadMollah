@@ -2,6 +2,9 @@
   "name": "kayetpara-election",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "description": "অ্যাডভোকেট আব্দুস সামাদ মোল্লা — কায়েতপাড়া ইউনিয়ন পরিষদের চেয়ারম্যান পদপ্রার্থীর নির্বাচনী ওয়েবসাইট (স্ট্যাটিক Next.js)",
   "scripts": {
     "dev": "next dev",
