@@ -13,9 +13,9 @@ export default function Hero() {
         <div className="dot-grid-forest absolute bottom-6 left-0 h-44 w-56 opacity-60" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:pb-24 lg:pt-20">
-        {/* বাঁ পাশের লেখা */}
-        <div className="max-w-2xl">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-11 px-5 pb-16 pt-7 sm:px-8 sm:gap-14 sm:pb-20 sm:pt-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:pb-24 lg:pt-20">
+        {/* বাঁ পাশের লেখা — মোবাইলে ছবির নিচে, ডেস্কটপে বাঁ পাশে */}
+        <div className="order-2 max-w-2xl lg:order-1">
           <p className="inline-flex items-center gap-2.5 rounded-full border border-forest/15 bg-paper px-4 py-2 text-[13px] font-medium text-forest shadow-[0_8px_24px_-16px_rgba(18,61,47,0.45)] sm:text-sm">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brick" />
             {campaign.role} • {campaign.union}
@@ -80,8 +80,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ডান পাশের চিত্র */}
-        <div className="lg:pl-2">
+        {/* ডান পাশের চিত্র — মোবাইলে সবার উপরে */}
+        <div className="order-1 lg:order-2 lg:pl-2">
           <HeroArt />
         </div>
       </div>
